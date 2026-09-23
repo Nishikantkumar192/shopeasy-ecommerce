@@ -145,7 +145,7 @@ const NoteState = (props) => {
     try {
       const { data } = await api.delete(`/api/cart/cartRemove/${id}`);
       toast.success(data.message);
-      setCartHistory(data);
+      setCartHistory(data.products);
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
     }
@@ -155,8 +155,7 @@ const NoteState = (props) => {
     navigate(`/cart-items`);
     try {
       const { data } = await api.get(`/api/cart/addToCart/${id}`);
-      toast.success(data.message);
-      setCartHistory(data.cartItems)
+      setCartHistory(data)
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
     }

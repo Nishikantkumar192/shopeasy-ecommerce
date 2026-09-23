@@ -1,6 +1,4 @@
 import { Link } from "react-router-dom";
-import api from "../api/axios";
-import { toast } from "react-toastify";
 import { useContext } from "react";
 import NoteContext from "../context/NoteContext";
 
@@ -22,7 +20,7 @@ const ShowProduct = ({ item, quantity, updatedAt }) => {
       <div className="bg-white rounded-lg w-80 shadow-2xl hover:opacity-90 p-4">
         <div className="flex justify-center items-center overflow-hidden">
           <img
-            src={item?.images[0]?.url}
+            src={item?.images[0].url}
             alt="product"
             className="w-full h-44 object-cover hover:scale-110 transition duration-300 rounded-lg"
           />

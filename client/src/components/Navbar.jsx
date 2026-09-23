@@ -11,63 +11,223 @@ const Navbar = () => {
     else setUser(true);
   };
   return (
-    <div className="bg-black text-gray-400 sticky top-0 w-full h-[50px] flex justify-between items-center z-50">
-      <div>
+    <div className="bg-gray-950/95 backdrop-blur-md text-gray-300 sticky top-0 w-full min-h-[56px] px-4 sm:px-6 flex justify-between items-center z-50 border-b border-gray-800 shadow-lg">
+      <div className="flex items-center gap-1 sm:gap-2">
         {isLoggedIn &&
           isLoggedIn?.role === "admin" &&
           addDelete.length !== 0 && (
             <button
-              className="ml-[10px] text-red-800 "
+              className="
+              px-3 py-2
+              text-red-400
+              hover:text-red-300
+              hover:bg-red-500/10
+              rounded-lg
+              transition-all duration-200
+            "
               onClick={() => removeProduct()}
             >
               Delete
             </button>
           )}
-        <Link className="ml-[10px] text-lg hover:text-white" to="/">
+
+        <Link
+          className="
+          px-3 py-2
+          text-sm sm:text-base
+          font-medium
+          rounded-lg
+          hover:text-white
+          hover:bg-white/10
+          transition-all duration-200
+        "
+          to="/"
+        >
           Home
         </Link>
+
         {isLoggedIn && isLoggedIn?.role === "admin" && (
-          <Link className="ml-[10px] hover:text-white" to="/addItem">
+          <Link
+            className="
+            px-3 py-2
+            text-sm sm:text-base
+            font-medium
+            rounded-lg
+            hover:text-white
+            hover:bg-white/10
+            transition-all duration-200
+          "
+            to="/addItem"
+          >
             AddItem
           </Link>
         )}
+
         {isLoggedIn && isLoggedIn?.role === "admin" ? (
-          <Link className="ml-[10px]" to={"/orders"}>
+          <Link
+            className="
+            px-3 py-2
+            text-sm sm:text-base
+            font-medium
+            rounded-lg
+            hover:text-white
+            hover:bg-white/10
+            transition-all duration-200
+          "
+            to={"/orders"}
+          >
             Orders
           </Link>
         ) : (
-          <Link className="ml-[10px]" to={"/cart-items"}>
+          <Link
+            className="
+            px-3 py-2
+            text-sm sm:text-base
+            font-medium
+            rounded-lg
+            hover:text-white
+            hover:bg-white/10
+            transition-all duration-200
+          "
+            to={"/cart-items"}
+          >
             Cart_Items
           </Link>
         )}
+
         {isLoggedIn && isLoggedIn?.role !== "admin" && (
-          <Link to={"/my-orders"} className="ml-[10px]">
+          <Link
+            to={"/my-orders"}
+            className="
+            px-3 py-2
+            text-sm sm:text-base
+            font-medium
+            rounded-lg
+            hover:text-white
+            hover:bg-white/10
+            transition-all duration-200
+          "
+          >
             My-orders
           </Link>
         )}
       </div>
+
       <div className="relative">
         {!isLoggedIn || isLoggedIn.username === "Guest" ? (
-          <Link className="ml-[10px] mr-[10px] hover:text-white" to="/log-in">
+          <Link
+            className="
+            px-4 py-2
+            text-sm sm:text-base
+            font-medium
+            text-white
+            bg-green-600
+            hover:bg-green-500
+            rounded-lg
+            transition-all duration-200
+            shadow-md
+          "
+            to="/log-in"
+          >
             Log-in
           </Link>
         ) : (
           <div
-            className="rounded-full flex justify-center items-center cursor-pointer h-[30px] w-[30px] bg-white mr-8"
+            className="
+            rounded-full
+            flex
+            justify-center
+            items-center
+            cursor-pointer
+            h-10
+            w-10
+            bg-gradient-to-br
+            from-indigo-500
+            to-purple-600
+            text-white
+            font-semibold
+            text-lg
+            mr-2
+            border-2
+            border-white/20
+            shadow-md
+            hover:scale-110
+            hover:border-white/50
+            transition-all duration-200
+          "
             onClick={() => handleDropdown()}
           >
-            {isLoggedIn.username[0]}
+            {isLoggedIn.username[0].toUpperCase()}
           </div>
         )}
+
         {user && (
-          <div className="absolute top-12 right-4 bg-gray-300 p-4 ml-2 rounded-sm shadow-2xl">
-            <p className="text-xl text-black">{isLoggedIn?.username}</p>
+          <div
+            className="
+            absolute
+            top-14
+            right-0
+            min-w-[240px]
+            bg-white
+            p-4
+            rounded-xl
+            shadow-2xl
+            border
+            border-gray-200
+            z-50
+          "
+          >
+            <p className="text-lg font-semibold text-gray-900 pb-2">
+              {isLoggedIn?.username}
+            </p>
+
             {isLoggedIn?.username != "Guest" && (
-              <p className="text-lg text-black">{isLoggedIn?.email}</p>
+              <p className="text-sm text-gray-500 pb-3 border-b border-gray-200">
+                {isLoggedIn?.email}
+              </p>
             )}
+
+            {isLoggedIn.role!=="admin" ?<Link
+              to={"/my-orders"}
+              className="
+              block
+              mt-3
+              px-3 py-2
+              text-gray-700
+              rounded-lg
+              hover:bg-gray-100
+              hover:text-black
+              transition-colors duration-200
+            "
+            >
+              My Orders
+            </Link>:<Link
+            to={"/orders"}
+              className="
+              block
+              mt-3
+              px-3 py-2
+              text-gray-700
+              rounded-lg
+              hover:bg-gray-100
+              hover:text-black
+              transition-colors duration-200
+            ">Orders
+            </Link>}
+
             {isLoggedIn?.username != "Guest" && (
               <span
-                className="mr-[10px] cursor-pointer text-xl text-black"
+                className="
+                block
+                mt-1
+                px-3 py-2
+                text-red-600
+                cursor-pointer
+                rounded-lg
+                hover:bg-red-50
+                hover:text-red-700
+                transition-colors duration-200
+              "
                 onClick={() => {
                   LogoutUser();
                   handleDropdown();

@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import api from "../api/axios";
-import { toast } from "react-toastify";
 import ShowProduct from "../components/ShowProduct";
 import Payment from "./Payment";
 import PriceDetails from "./PriceDetails";
@@ -44,10 +42,10 @@ const CartItems = () => {
             />
           );
         })}
-      {cartHistory && <PriceDetails totalAmount={totalAmount} platFormCharge={11} delivaryCharge={50} totalOldPrice={totalOldPrice}/>}
+      {totalAmount && <PriceDetails totalAmount={totalAmount} platFormCharge={11} delivaryCharge={50} totalOldPrice={totalOldPrice}/>}
       </div>
       {totalAmount != 0 && (
-        <Payment totalAmount={totalAmount} totalOldPrice={totalOldPrice} products={products}/>
+        <Payment totalAmount={totalAmount+11+50} totalOldPrice={totalOldPrice} products={products}/>
       )}
     </div>
   );

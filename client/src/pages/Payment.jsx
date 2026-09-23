@@ -38,16 +38,38 @@ const Payment = (props) => {
     }
   };
   return (
-    <div className="w-full font-medium p-4 bg-orange-500 shadow-lg text-2xl flex justify-between items-center">
-      <div className="p-2 flex flex-col">
-        <span className="line-through">&#8377;{props.totalOldPrice}</span>{" "}
-        &#8377;{props.totalAmount}
+    <div className="w-full bg-orange-500 shadow-lg px-6 py-4 flex justify-between items-center rounded-xl font-medium">
+      <div className="flex flex-col gap-1">
+        <span className="line-through text-gray-700 text-lg">
+          &#8377;{props.totalOldPrice}
+        </span>
+
+        <span className="text-2xl font-bold text-white">
+          &#8377;{props.totalAmount}
+        </span>
       </div>
+
       <div
         onClick={() => {
           handlePayment();
         }}
-        className="p-2 border-1 cursor-pointer"
+        className="
+        px-6
+        py-2
+        bg-white
+        text-orange-600
+        font-semibold
+        rounded-lg
+        shadow-md
+        cursor-pointer
+        transition-all
+        duration-200
+        hover:bg-orange-50
+        hover:-translate-y-1
+        hover:shadow-lg
+        active:translate-y-0
+        active:scale-95
+      "
       >
         Continue
       </div>

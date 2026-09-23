@@ -66,7 +66,7 @@ const Newdetails = (props) => {
     setDetails(initialState);
   };
   return (
-    <div className="bg-gradient-to-br from-gray-700 to-gray-900 min-h-screen flex flex-col justify-center items-center overflow-y-auto pt-[80px] p-4">
+    <div className="bg-gradient-to-br from-gray-700 to-gray-900 h-[calc(100vh-56px)] flex flex-col justify-center items-center overflow-y-auto p-4">
       <h1 className="text-white font-bold text-3xl">{props.heading}</h1>
       <div className="bg-white/10 backdrop-blur-lg max-w-[550px] w-full p-4 m-4 rounded-lg relative">
         <form

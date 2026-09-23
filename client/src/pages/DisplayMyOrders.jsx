@@ -1,6 +1,4 @@
 import React from "react";
-import { toast } from "react-toastify";
-import api from "../api/axios";
 
 const DisplayMyOrders = ( {obj} ) => {
 
@@ -10,7 +8,7 @@ return (
     {/* Product Image */}
     <div className="w-full h-72 bg-gray-100 rounded-xl overflow-hidden flex items-center justify-center">
       <img
-        src={obj.productId.image.url}
+        src={obj.productId.images[0].url}  // here in my orders i am displaying only one image rather than all images of a single product
         alt="product Image"
         className="w-full h-full object-cover"
       />

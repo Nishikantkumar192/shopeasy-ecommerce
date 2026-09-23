@@ -4,16 +4,6 @@ import api from "../api/axios";
 import DisplayMyOrders from "./DisplayMyOrders";
 
 const MyOrders = () => {
-  const formatDate = (date) => {
-    return new Date(date).toLocaleString("en-IN", {
-      timeZone: "Asia/Kolkata",
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
   const [orders, setOrders] = useState([]);
   const fetchingOrders = async () => {
     try {
@@ -54,7 +44,6 @@ return (
           {/* Products */}
           <div className="flex flex-wrap gap-4 flex-1">
             {order.products.map((product) => {
-              console.log(product);
               return (
                 <DisplayMyOrders
                   obj={product}

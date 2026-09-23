@@ -35,8 +35,8 @@ module.exports.addToCart = wrapAsync(async (req, res) => {
       relatedProduct: new mongoose.Types.ObjectId(id),
     });
   }
-  const cartItems=await Cart.find({relatedUser:new mongoose.Types.ObjectId(userId)});
-  return res.json({ success: true, message: "Successfully Added",cartItems });
+  const cartItems=await Cart.find({relatedUser:new mongoose.Types.ObjectId(userId)}).populate("relatedProduct");
+  return res.json(cartItems);
 });
 module.exports.getCartItems = wrapAsync(async (req, res) => {
   const { userId, loginUser } = req.user;
@@ -72,14 +72,13 @@ module.exports.cartRemove = wrapAsync(async (req, res, next) => {
     return next(new ExpressError(403, "Permission Denied"));
   else if (loginUser === "Guest" && getItem.guestId != userId)
     return next(new ExpressError(403, "Permission Denied"));
-  let removedCartItem = null;
   if (loginUser === "user") {
-    removedCartItem = await Cart.findOneAndDelete({
+      await Cart.findOneAndDelete({
       relatedUser: new mongoose.Types.ObjectId(userId),
       relatedProduct: new mongoose.Types.ObjectId(id),
     });
   } else {
-    removedCartItem = await Cart.findOneAndDelete({
+      await Cart.findOneAndDelete({
       guestId: userId,
       relatedProduct: new mongoose.Types.ObjectId(id),
     });
@@ -87,7 +86,6 @@ module.exports.cartRemove = wrapAsync(async (req, res, next) => {
   const products = await Cart.find({
     relatedUser: new mongoose.Types.ObjectId(userId),
   }).populate("relatedProduct");
-  return res.json(products);
   return res.json({
     success: true,
     message: "successfully Removed",
