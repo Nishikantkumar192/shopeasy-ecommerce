@@ -11,6 +11,7 @@ const {
   getDetail,
   filterProducts,
   removeProduct,
+  bulkUpload,
 } = require("../controller/product_controller");
 const { isAdmin, isUserExist } = require("../middleware");
 const { productSchema } = require("../utils/joiSchema.js");
@@ -26,6 +27,7 @@ const validateProduct = (req, res, next) => {
 
 router.post("/getDetail/:id", getDetail);
 router.get("/getProducts", getProducts);
+router.post("/bulk-products",isUserExist,isAdmin,bulkUpload);
 router.post(
   "/newItem",
   validateProduct,

@@ -99,3 +99,6 @@ module.exports.removeProduct=wrapAsync(async(req,res,next)=>{
   const remainProduct=await Product.find();
   return res.json({success:true,message:"Deleted successfully",remainProduct});
 })
+module.exports.bulkUpload=async(req,res)=>{
+  
+}

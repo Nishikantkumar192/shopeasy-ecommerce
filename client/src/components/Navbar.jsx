@@ -57,7 +57,7 @@ const Navbar = () => {
             hover:bg-white/10
             transition-all duration-200
           "
-            to="/addItem"
+            to="/add-products"
           >
             AddItem
           </Link>
@@ -95,7 +95,7 @@ const Navbar = () => {
           </Link>
         )}
 
-        {isLoggedIn && isLoggedIn?.role !== "admin" && isLoggedIn?.role!=="guest" && (
+        {isLoggedIn && isLoggedIn?.role === "user" && (
           <Link
             to={"/my-orders"}
             className="

@@ -15,6 +15,8 @@ import Orders from "./pages/Orders";
 import DisplaySpecificOrderDetails from "./pages/DisplaySpecificOrderDetails";
 import MyOrders from "./pages/MyOrders";
 import UpdateProfile from "./pages/updateProfile";
+import AddProducts from "./pages/AddProducts";
+import BulkUpload from "./pages/BulkUpload";
 
 function App() {
   return (
@@ -24,6 +26,7 @@ function App() {
         <ToastContainer />
         <Routes>
           <Route exact path="/" element={<Home />} />
+          <Route exact path="/add-products" element={<AddProducts/>}/>  
           <Route
             exact
             path="/addItem"
@@ -35,6 +38,7 @@ function App() {
               />
             }
           />
+          <Route exact path="/add-items-in-bulk" element={<BulkUpload/>}/>
           <Route
             exact
             path="/UpdateProductDetails/:id"

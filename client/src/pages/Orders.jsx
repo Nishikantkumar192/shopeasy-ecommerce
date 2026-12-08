@@ -18,7 +18,7 @@ const Orders = () => {
   };
   if (order.length === 0) {
     return (
-      <div className="h-[calc(100vh-56px)] bg-yellow-500 flex items-center justify-center">
+      <div className="min-h-screen bg-yellow-500 flex items-center justify-center">
         <p className="text-white text-3xl sm:text-5xl font-semibold">
           No Order Placed
         </p>
