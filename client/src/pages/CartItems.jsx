@@ -31,7 +31,7 @@ const CartItems = () => {
   );
   return (
     <div>
-      <div className="flex flex-wrap justify-center items-center mt-16 gap-8 bg-gray-450 min-h-screen">
+      <div className="flex flex-wrap justify-center items-center gap-4 bg-gray-450 min-h-screen">
         {cartHistory.map((product) => {
           return (
             <ShowProduct

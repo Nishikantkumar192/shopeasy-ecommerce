@@ -1,8 +1,24 @@
 import React from "react";
 import api from "../api/axios";
 import { toast } from "react-toastify";
+import NoteContext from "../context/NoteContext";
+
+import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
 const Payment = (props) => {
+  const context = useContext(NoteContext);
+  const { isLoggedIn } = context;
+  const navigate=useNavigate();
   const handlePayment = async () => {
+    if (
+      isLoggedIn &&
+      isLoggedIn.role === "user" &&
+      (!isLoggedIn.address || !isLoggedIn.phone_no)
+    ) {
+      toast.warning("Please update your address and phone number first.");
+      navigate("/update-profile");
+      return;
+    }
     try {
       const { data } = await api.post("/api/order/create-order", {
         amount: props.totalAmount,
@@ -49,11 +65,12 @@ const Payment = (props) => {
         </span>
       </div>
 
-      <div
-        onClick={() => {
-          handlePayment();
-        }}
-        className="
+      {
+        <div
+          onClick={() => {
+            handlePayment();
+          }}
+          className="
         px-6
         py-2
         bg-white
@@ -70,9 +87,10 @@ const Payment = (props) => {
         active:translate-y-0
         active:scale-95
       "
-      >
-        Continue
-      </div>
+        >
+          Continue
+        </div>
+      }
     </div>
   );
 };

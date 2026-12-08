@@ -14,6 +14,7 @@ import ForgetForm from "./pages/ForgetForm";
 import Orders from "./pages/Orders";
 import DisplaySpecificOrderDetails from "./pages/DisplaySpecificOrderDetails";
 import MyOrders from "./pages/MyOrders";
+import UpdateProfile from "./pages/updateProfile";
 
 function App() {
   return (
@@ -57,6 +58,7 @@ function App() {
           <Route exact path="/filter-products" element={<FilterProducts />} />
           <Route exact path="/order-related-to-user/:id" element={<DisplaySpecificOrderDetails/>}/>
           <Route exact path="/my-orders" element={<MyOrders/>}/>
+          <Route exact path="/update-profile" element={<UpdateProfile/>}/>
         </Routes>
       </NoteState>
     </Router>

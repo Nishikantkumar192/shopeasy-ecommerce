@@ -146,6 +146,9 @@ const NoteState = (props) => {
       const { data } = await api.delete(`/api/cart/cartRemove/${id}`);
       toast.success(data.message);
       setCartHistory(data.products);
+      console.log("start")
+      console.log(data.products)
+      console.log("print successfully")
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
     }
@@ -169,6 +172,7 @@ const NoteState = (props) => {
     LogoutUser,
     CallUpdateDetails,
     isLoggedIn,
+    setIsLoggedIn,
     specificItem,
     getSpecificDetail,
     Add_To_Deletion,

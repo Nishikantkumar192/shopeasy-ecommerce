@@ -4,13 +4,11 @@ import { toast } from "react-toastify";
 import api from "../api/axios";
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
 import ReviewForm from "./ReviewForm";
 import DisplayReviews from "./DisplayReviews";
 import { IoChevronForwardCircleOutline } from "react-icons/io5";
 
 const ParticularProductDetails = () => {
-  const navigate = useNavigate();
   const [details, setDetails] = useState([]);   //comment collection
   const [imgIdx,setImgIdx]=useState(0);
   const { id } = useParams();

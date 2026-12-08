@@ -13,7 +13,7 @@ const AuthForm = () => {
         email:"",
         password:"",
     }
-    const [state,setState]=useState("Sign-up");
+    const [state,setState]=useState("Log-in");
     const [input,setInput]=useState(initialState);
     const [visibility,setVisibility]=useState(true);
     const handleChange=(e)=>{
@@ -44,7 +44,7 @@ const AuthForm = () => {
         }
     }
 return (
-  <div className="bg-[url(/images/backgroundImg.jpg)] bg-cover bg-center min-h-screen flex items-center justify-center px-4">
+  <div className="bg-[url(/images/backgroundImg.jpg)] bg-cover bg-center h-[calc(100vh-56px)] flex items-center justify-center px-4">
 
     <div className="w-full max-w-md bg-white/10 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl p-8 text-white">
 
@@ -128,7 +128,7 @@ return (
         )}
 
         {/* Button */}
-        <button className="w-full py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-90 transition font-semibold">
+        <button className="w-full py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-90 transition font-semibold cursor:pointer">
           {state}
         </button>
       </form>
@@ -156,7 +156,7 @@ return (
                 setState("Sign-up");
                 setInput(initialState);
               }}
-              className="text-purple-400 font-semibold cursor-pointer hover:underline"
+              className="text-purple-400 font-semibold cursor-pointer hover:underline cursor:pointer"
             >
               Sign-up
             </span>

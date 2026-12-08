@@ -186,3 +186,40 @@ module.exports.isLoggedIn=wrapAsync(async(req,res)=>{
   }
   return res.json({success:true,user});
 })
+
+module.exports.updateUserDetails = async (req, res, next) => {
+  try {
+    const { userId, loginUser } = req.user;
+
+    if (loginUser !== "user") {
+      return next(new ExpressError(403, "Permission Denied"));
+    }
+
+    const { phone_no, address } = req.body;
+    if (!phone_no?.trim() || !address?.trim()) {
+      return next(
+        new ExpressError(400, "Phone number and address are required")
+      );
+    }
+
+    const user = await User.findById(userId);
+
+    if (!user) {
+      return next(new ExpressError(404, "User not found"));
+    }
+
+    user.phone_no = phone_no.trim();
+    user.address = address.trim();
+
+    await user.save();
+
+    return res.json({
+      status: true,
+      message: "Details updated successfully",
+      user,
+    });
+
+  } catch (err) {
+    next(err);
+  }
+};
