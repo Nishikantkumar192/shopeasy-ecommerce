@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import { useContext } from "react";
 import NoteContext from "../context/NoteContext";
 
-const UpdateProfile = () => {
+const ProfileUpdate = () => {
   const context=useContext(NoteContext);
   const {setIsLoggedIn}=context;
   const navigate = useNavigate();
@@ -144,4 +144,4 @@ const UpdateProfile = () => {
   );
 };
 
-export default UpdateProfile;
+export default ProfileUpdate;

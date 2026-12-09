@@ -95,7 +95,7 @@ const Navbar = () => {
           </Link>
         )}
 
-        {isLoggedIn && isLoggedIn?.role === "user" && (
+        {isLoggedIn && isLoggedIn.role === "user" && (
           <Link
             to={"/my-orders"}
             className="
@@ -215,7 +215,7 @@ const Navbar = () => {
             ">Orders
             </Link>}
 
-            {isLoggedIn?.username != "Guest" && (
+            {isLoggedIn?.username !== "Guest" && (
               <span
                 className="
                 block
