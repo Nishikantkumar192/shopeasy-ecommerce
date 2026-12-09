@@ -2,13 +2,14 @@ import { useState } from "react"
 import OtpSendForm from "./OtpSendForm"
 import {toast} from "react-toastify"
 import api from "../api/axios.js"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 const ForgetForm = () => {
     const initialState={
         otp:"",
         password:"",
     }
+    const navigate=useNavigate();
     const [detail,setDetail]=useState(initialState);
     const handleChange=(e)=>{
         setDetail({
@@ -25,6 +26,7 @@ const ForgetForm = () => {
         try{
             const {data}=await api.post("/api/auth/forget-password",detail);
             toast.success(data.message);
+            navigate(-1);
         }catch(err){
             toast.error(err.response?.data?.message || err.message);
         }

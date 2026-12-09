@@ -187,7 +187,7 @@ const Navbar = () => {
               </p>
             )}
 
-            {isLoggedIn.role!=="admin" ?<Link
+            {isLoggedIn?.role!=="admin" ?<Link
               to={"/my-orders"}
               className="
               block
@@ -215,6 +215,19 @@ const Navbar = () => {
             ">Orders
             </Link>}
 
+            {isLoggedIn?.role==="user" && (
+              <Link to={"/add-update-user-details"} 
+              className="
+              block
+              mt-3
+              px-3 py-2
+              text-gray-700
+              rounded-lg
+              hover:bg-gray-100
+              hover:text-black
+              transition-colors duration-200
+            ">update-details</Link>
+            )}
             {isLoggedIn?.username !== "Guest" && (
               <span
                 className="
