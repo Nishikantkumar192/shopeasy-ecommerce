@@ -12,7 +12,7 @@ const CartItems = () => {
   }, []);
   if (cartHistory.length===0) {
     return (
-      <div className="flex flex-col justify-center items-center min-h-screen">
+      <div className="flex flex-col justify-center items-center h-[calc(100vh-56px)]">
         <h2 className="text-5xl">😕 Empty Cart</h2>
       </div>
     );

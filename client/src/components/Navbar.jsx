@@ -216,7 +216,7 @@ const Navbar = () => {
             </Link>}
 
             {isLoggedIn?.role==="user" && (
-              <Link to={"/add-update-user-details"} 
+              <Link to={"/update-profile"} 
               className="
               block
               mt-3

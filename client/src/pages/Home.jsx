@@ -11,7 +11,7 @@ const Home = () => {
 
   if(loading){
     return(
-      <div className="bg-[url(/images/offlineImage.jpeg)] z-50 bg-cover bg-center min-h-screen">
+      <div className="bg-[url(/images/offlineImage.jpeg)] z-50 bg-cover bg-center h-[calc(100vh-56px)] ">
       </div>
     )
   }
