@@ -1,6 +1,7 @@
 const User=require("./models/user.js");
 const jwt=require("jsonwebtoken");
 const { v4: uuidv4 } = require("uuid");
+const {rateLimit} = require("express-rate-limit");
 
 module.exports.isUserExist=(req,res,next)=>{
     const {token,guestToken}=req.cookies;
@@ -62,3 +63,20 @@ module.exports.isAdmin=async(req,res,next)=>{
         return res.json({success:false,message:err.message});
     }
 }
+
+module.exports.Rate_Limiter = rateLimit({
+    windowMs: 60 * 1000, 
+    limit: 5,           
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+
+    handler: (req, res) => {
+        return res.status(429).json({
+            success: false,
+            message: "Too many login attempts."
+        });
+    }
+
+});
+
+
