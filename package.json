@@ -5,6 +5,7 @@
     "both": "concurrently \"npm run client\" \"npm run server\""
   },
   "dependencies": {
-    "concurrently": "^9.2.1"
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.14"
   }
 }

@@ -20,7 +20,7 @@ const Home = () => {
     <>
     <SearchBar/>
     <div className="flex flex-wrap justify-center gap-8 overflow-y-auto p-8 bg-gray-450 ">
-      {products.map((item)=>{
+      {Array.isArray(products) && products.map((item)=>{
         return <DisplayProduct item={item} key={item._id}/>
       })}
     </div>

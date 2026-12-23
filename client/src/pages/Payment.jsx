@@ -19,6 +19,11 @@ const Payment = (props) => {
       navigate("/update-profile");
       return;
     }
+    if(isLoggedIn && isLoggedIn.role === "guest"){
+      toast.warning("Please login to continue with payment.");
+      navigate("/log-in");
+      return;
+    } 
     try {
       const { data } = await api.post("/api/order/create-order", {
         amount: props.totalAmount,

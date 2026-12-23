@@ -17,22 +17,22 @@ const CartItems = () => {
       </div>
     );
   }
-  const products=cartHistory.map((item)=>({
+  const products=(Array.isArray(cartHistory) && cartHistory.map((item)=>({
     productId:item.relatedProduct._id,
     quantity:item.quantity,
-  }));
-  const totalOldPrice = cartHistory.reduce(
+  })));
+  const totalOldPrice =(Array.isArray(cartHistory) && cartHistory.reduce(
     (total, item) => total + (item.relatedProduct?.oldPrice || 0) * item.quantity,
     0,
-  );
-  const totalAmount = cartHistory.reduce(
+  ));
+  const totalAmount = (Array.isArray(cartHistory) && cartHistory.reduce(
     (total, item) => total + (item.relatedProduct?.price || 0) * item.quantity,
     0,
-  );
+  ));
   return (
     <div>
       <div className="flex flex-wrap justify-center items-center gap-4 bg-gray-450 min-h-screen">
-        {cartHistory.map((product) => {
+        {Array.isArray(products) && cartHistory.map((product) => {
           return (
             <ShowProduct
               item={product.relatedProduct}
