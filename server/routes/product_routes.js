@@ -47,5 +47,5 @@ router.put(
 );
 router.delete("/deleteItem/:id", isUserExist, isAdmin, deleteItem);
 router.post("/filter-products", filterProducts);
-router.delete("/remove-products",isUserExist, removeProduct);
+router.delete("/remove-products",isUserExist,isAdmin, removeProduct);
 module.exports = router;

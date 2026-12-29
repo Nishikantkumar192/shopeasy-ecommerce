@@ -126,6 +126,7 @@ const NoteState = (props) => {
       }); //For POST and PUT/PATCH requests, Axios treats the second argument as the request body:
       // But for DELETE, Axios's method signature is different:
       setProducts(data.remainProduct);
+      setAddDelete([]);
     } catch (err) {
       toast.error(err.respone?.data?.message || err.message);
     }

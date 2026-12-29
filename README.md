@@ -7,6 +7,71 @@ Users can browse products, sign up/login, and interact with the platform.
 I recently implemented the **backend payment logic using Razorpay** to understand how real-world payment systems work.
 
 ---
+## 💻 Run Locally
+
+Follow these steps to run ShopEasy on your local machine.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Nishikantkumar192/shopeasy-ecommerce.git
+cd shopeasy-ecommerce
+```
+
+### 2. Install Dependencies
+
+Install dependencies separately in all three directories.
+
+**Root Directory:**
+```bash
+npm install
+```
+
+**Client Directory:**
+```bash
+cd client
+npm install
+```
+
+**Server Directory:**
+```bash
+cd ../server
+npm install
+```
+
+Return to the root directory:
+
+```bash
+cd ..
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the `server` directory and configure the required credentials.
+
+# Configure other required credentials:
+# JWT, Razorpay, Cloudinary, Email Service, etc.
+
+Replace the placeholder values with your actual credentials. Refer to the backend configuration for the exact variable names.
+
+### 4. Run the Application
+
+From the root directory, execute:
+
+```bash
+npm run both
+```
+
+This command starts both the frontend and backend simultaneously.
+
+- **Frontend:** http://localhost:5173
+- **Backend:** http://localhost:8080
+
+### Note
+- Make sure MongoDB is accessible.
+- Configure all required environment variables before starting.
+- Never commit your `.env` file or expose sensitive credentials.
+- Ensure dependencies are installed in all three directories.
 
 ## 💳 Payment Integration (Razorpay)
 

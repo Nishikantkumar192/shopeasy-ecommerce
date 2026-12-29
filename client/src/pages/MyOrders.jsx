@@ -5,12 +5,16 @@ import DisplayMyOrders from "./DisplayMyOrders";
 
 const MyOrders = () => {
   const [orders, setOrders] = useState([]);
+  const [loading, setloading] = useState(false);
   const fetchingOrders = async () => {
     try {
+      setloading(true);
       const { data } = await api.get("/api/orders/fetching-my-orders");
       setOrders(data.myOrders);
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
+    }{
+      setloading(false);
     }
   };
   useEffect(() => {
@@ -27,7 +31,7 @@ const MyOrders = () => {
   }
   if (orders.length === 0) {
     return (
-      <div className="bg-black min-h-screen flex justify-center items-center overflow-hidden">
+      <div className="bg-black h-[calc(100vh-56px)] flex justify-center items-center overflow-hidden">
         <h1 className="text-white text-4xl">Empty History Details</h1>
       </div>
     );
@@ -47,7 +51,7 @@ return (
               return (
                 <DisplayMyOrders
                   obj={product}
-                  key={order._id}
+                  key={order?._id}
                 />
               );
             })}
@@ -59,7 +63,7 @@ return (
               className="inline-block px-4 py-2 rounded-lg bg-red-50 text-red-600 
                          font-semibold cursor-pointer hover:bg-red-600 hover:text-white 
                          transition-all duration-200"
-              onClick={() => removeHistory(order._id)}
+              onClick={() => removeHistory(order?._id)}
             >
               Remove
             </span>

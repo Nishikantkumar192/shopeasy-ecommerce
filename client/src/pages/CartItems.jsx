@@ -18,7 +18,7 @@ const CartItems = () => {
     );
   }
   const products=(Array.isArray(cartHistory) && cartHistory.map((item)=>({
-    productId:item.relatedProduct._id,
+    productId:item.relatedProduct?._id,
     quantity:item.quantity,
   })));
   const totalOldPrice =(Array.isArray(cartHistory) && cartHistory.reduce(
