@@ -66,7 +66,7 @@ return (
                 value={input.username}
                 onChange={handleChange}
                 placeholder="Enter Username"
-                className="bg-transparent outline-none w-full placeholder-gray-400"
+                className="bg-transparent outline-none w-full placeholder-white"
                 required
               />
             </div>
@@ -84,7 +84,7 @@ return (
               value={input.email}
               onChange={handleChange}
               placeholder="Enter a valid Email"
-              className="bg-transparent outline-none w-full placeholder-gray-400"
+              className="bg-transparent outline-none w-full placeholder-white"
               required
             />
           </div>
@@ -103,14 +103,14 @@ return (
                 value={input.password}
                 onChange={handleChange}
                 placeholder="Enter your password"
-                className="bg-transparent outline-none w-full placeholder-gray-400"
+                className="bg-transparent outline-none w-full placeholder-white"
                 required
               />
             </div>
 
             <span
               onClick={show_hidePassword}
-              className="text-md text-black cursor-pointer hover:text-purple-500 transition"
+              className="text-md text-white cursor-pointer hover:text-red-900 transition"
             >
               {visibility ? "Show" : "Hide"}
             </span>

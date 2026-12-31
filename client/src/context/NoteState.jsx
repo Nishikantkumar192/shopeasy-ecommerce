@@ -11,7 +11,7 @@ const NoteState = (props) => {
   const [isLoggedIn, setIsLoggedIn] = useState(null);
   const [specificItem, setSpecificItem] = useState(null);
   const [addDelete, setAddDelete] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [cartHistory, setCartHistory] = useState([]);
   useEffect(() => {
     isValid();
@@ -19,10 +19,12 @@ const NoteState = (props) => {
   }, []);
   const checkBackend = async () => {
     try {
+      setLoading(true);
       const { data } = await api.get("/api/check/isWorking");
-      setLoading(false);
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
+    }finally {
+      setLoading(false);
     }
   };
   const isValid = async () => {

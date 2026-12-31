@@ -2,19 +2,16 @@ import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import api from "../api/axios";
 import DisplayMyOrders from "./DisplayMyOrders";
+import {ShoppingBag} from "lucide-react";
 
 const MyOrders = () => {
   const [orders, setOrders] = useState([]);
-  const [loading, setloading] = useState(false);
   const fetchingOrders = async () => {
     try {
-      setloading(true);
       const { data } = await api.get("/api/orders/fetching-my-orders");
       setOrders(data.myOrders);
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
-    }{
-      setloading(false);
     }
   };
   useEffect(() => {
@@ -29,13 +26,36 @@ const MyOrders = () => {
       toast.error(err.response?.data?.message || err.message);
     }
   }
-  if (orders.length === 0) {
-    return (
-      <div className="bg-black h-[calc(100vh-56px)] flex justify-center items-center overflow-hidden">
-        <h1 className="text-white text-4xl">Empty History Details</h1>
+if (Array.isArray(orders) && orders.length === 0) {
+  return (
+    <div className="min-h-[calc(100vh-56px)] flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-4">
+
+      {/* Icon */}
+      <div className="w-24 h-24 flex items-center justify-center bg-blue-100 rounded-full mb-6">
+        <ShoppingBag className="w-12 h-12 text-blue-600" />
       </div>
-    );
-  }
+
+      {/* Heading */}
+      <h1 className="text-3xl md:text-4xl font-bold text-gray-800 text-center">
+        No Orders Yet!
+      </h1>
+
+      {/* Description */}
+      <p className="text-gray-500 text-center max-w-md mt-4 leading-relaxed">
+        You haven't placed any orders yet. Discover our amazing collection,
+        find your favourite products, and make your first purchase today!
+      </p>
+
+      {/* Button */}
+      <button
+        onClick={() => navigate("/")}
+        className="mt-8 px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-200 transition-all duration-300 hover:-translate-y-1"
+      >
+        Start Shopping
+      </button>
+    </div>
+  );
+}
 return (
   <div className="min-h-screen bg-gray-100 flex flex-col items-center gap-6 px-4 py-6">
     {orders.map((order) => {

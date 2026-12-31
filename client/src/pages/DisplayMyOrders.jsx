@@ -1,7 +1,6 @@
 import React from "react";
 
 const DisplayMyOrders = ( {obj} ) => {
-  console.log(obj);
 return (
   <div className="w-full max-w-[700px] bg-white rounded-2xl border border-gray-200 p-4 shadow-md">
 
